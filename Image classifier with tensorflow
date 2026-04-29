@@ -1,0 +1,23 @@
+import tensorflow as tf
+from tensorflow.keras import layers
+
+# Load dataset
+dataset = tf.keras.utils.image_dataset_from_directory(
+    "data/", image_size=(180, 180), batch_size=32
+)
+
+# Build model
+model = tf.keras.Sequential([
+    layers.Rescaling(1./255),
+    layers.Conv2D(32, 3, activation='relu'),
+    layers.MaxPooling2D(),
+    layers.Flatten(),
+    layers.Dense(128, activation='relu'),
+    layers.Dense(1, activation='sigmoid')
+])
+
+model.compile(optimizer='adam',
+              loss='binary_crossentropy',
+              metrics=['accuracy'])
+
+model.fit(dataset, epochs=10)
